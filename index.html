@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matheus Martins | DevOps & Cloud Engineer</title>
+  <meta name="description" content="Freelancer DevOps/Cloud com 20+ anos de experiência em TI. AWS, Kubernetes, Terraform, Docker, CI/CD e infraestrutura Linux." />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0e1a;
+      --bg2:       #0f1526;
+      --bg3:       #131929;
+      --surface:   #1a2035;
+      --border:    #1e2d4a;
+      --accent:    #00c8ff;
+      --accent2:   #7c3aed;
+      --accent3:   #06d6a0;
+      --text:      #e2e8f0;
+      --muted:     #7a8caa;
+      --heading:   #f0f6ff;
+      --card-bg:   #151e30;
+      --glow:      rgba(0,200,255,.15);
+      --glow2:     rgba(124,58,237,.15);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { display: block; max-width: 100%; }
+
+    /* ─── Utility ─── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+    .section { padding: 6rem 0; }
+    .section-alt { background: var(--bg2); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      padding: .25rem .75rem;
+      border-radius: 999px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: rgba(0,200,255,.07);
+    }
+
+    .section-label {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: .75rem;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── Navbar ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1rem 0;
+      transition: background .3s, box-shadow .3s;
+    }
+    #navbar.scrolled {
+      background: rgba(10,14,26,.92);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 800; font-size: 1.15rem;
+      color: var(--heading);
+      letter-spacing: -.02em;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted); font-size: .9rem; font-weight: 500;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    .nav-cta {
+      padding: .5rem 1.25rem;
+      background: var(--accent);
+      color: #000 !important;
+      border-radius: 6px;
+      font-weight: 700 !important;
+      font-size: .85rem !important;
+      transition: opacity .2s;
+    }
+    .nav-cta:hover { opacity: .85; text-decoration: none; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: .25rem;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: transform .3s, opacity .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column; gap: 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      position: fixed; top: 60px; left: 0; right: 0; z-index: 99;
+      padding: 1rem 1.5rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text); padding: .75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ─── Hero ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 6rem 0 4rem;
+    }
+
+    /* grid background */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,200,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,200,255,.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black, transparent);
+    }
+
+    /* glow blobs */
+    .hero-blob {
+      position: absolute; border-radius: 50%; filter: blur(80px);
+      pointer-events: none;
+    }
+    .hero-blob-1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -200px;
+      background: radial-gradient(circle, rgba(0,200,255,.12), transparent 70%);
+    }
+    .hero-blob-2 {
+      width: 500px; height: 500px;
+      bottom: -100px; left: -150px;
+      background: radial-gradient(circle, rgba(124,58,237,.1), transparent 70%);
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent3);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.3); }
+    }
+    .hero-eyebrow span { color: var(--accent3); font-size: .9rem; font-weight: 600; }
+
+    .hero-name {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 900;
+      color: var(--heading);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+      margin-bottom: .5rem;
+    }
+    .hero-name .accent { color: var(--accent); }
+
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+    .hero-title strong { color: var(--text); font-weight: 600; }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .8rem 1.75rem;
+      background: var(--accent);
+      color: #000;
+      border-radius: 8px;
+      font-weight: 700; font-size: 1rem;
+      transition: opacity .2s, transform .2s;
+    }
+    .btn-primary:hover { opacity: .88; transform: translateY(-1px); text-decoration: none; color: #000; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .8rem 1.75rem;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: 600; font-size: 1rem;
+      background: rgba(255,255,255,.03);
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent); background: rgba(0,200,255,.06);
+      transform: translateY(-1px); text-decoration: none; color: var(--text);
+    }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .hero-stat-num {
+      font-size: 2rem; font-weight: 800; color: var(--heading);
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--accent); }
+    .hero-stat-label { font-size: .8rem; color: var(--muted); margin-top: .25rem; }
+
+    /* tech strip */
+    .hero-tech-strip {
+      display: flex; align-items: center; gap: .5rem;
+      flex-wrap: wrap; margin-top: 2rem;
+    }
+    .tech-chip {
+      padding: .3rem .7rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: .75rem; font-weight: 600; color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    /* ─── Sobre ─── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-avatar-wrap {
+      position: relative;
+    }
+    .about-avatar-box {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 340px;
+      margin: 0 auto;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-avatar-box::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(0,200,255,.06), rgba(124,58,237,.06));
+    }
+    .avatar-initials {
+      font-size: 6rem; font-weight: 900;
+      color: var(--accent);
+      opacity: .3;
+      letter-spacing: -.1em;
+      user-select: none;
+    }
+    .avatar-icon {
+      position: absolute; bottom: 1.5rem; right: 1.5rem;
+      width: 48px; height: 48px;
+      background: var(--accent);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+    }
+    .about-float-badge {
+      position: absolute;
+      top: -1rem; left: -1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: .75rem 1rem;
+      display: flex; align-items: center; gap: .6rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+    .about-float-badge-icon { font-size: 1.4rem; }
+    .about-float-badge-text { font-size: .78rem; color: var(--muted); line-height: 1.3; }
+    .about-float-badge-text strong { display: block; color: var(--heading); font-size: .9rem; }
+
+    .about-text h2 { margin-bottom: 1rem; }
+
+    .about-body {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .about-highlights {
+      display: flex; flex-direction: column; gap: .75rem;
+      margin-bottom: 2rem;
+    }
+    .about-highlight {
+      display: flex; align-items: flex-start; gap: .75rem;
+      padding: .75rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .highlight-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: .1rem; }
+    .highlight-text { font-size: .9rem; color: var(--text); }
+    .highlight-text strong { color: var(--accent); }
+
+    /* ─── Serviços ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .3s, transform .3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .service-card:hover { border-color: rgba(0,200,255,.4); transform: translateY(-4px); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+      transition: background .3s;
+    }
+    .service-card:hover .service-icon { background: rgba(0,200,255,.1); }
+
+    .service-name {
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--heading); margin-bottom: .5rem;
+    }
+    .service-desc { color: var(--muted); font-size: .9rem; margin-bottom: 1.25rem; }
+
+    .service-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .service-tag {
+      padding: .2rem .6rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-size: .72rem; font-weight: 600;
+      color: var(--muted); letter-spacing: .04em;
+    }
+
+    /* ─── Certificações ─── */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cert-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: border-color .3s, transform .2s;
+    }
+    .cert-card:hover { border-color: rgba(0,200,255,.4); transform: translateY(-2px); }
+
+    .cert-badge-icon {
+      width: 48px; height: 48px; flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .cert-info {}
+    .cert-name {
+      font-size: .95rem; font-weight: 700; color: var(--heading);
+      line-height: 1.3; margin-bottom: .2rem;
+    }
+    .cert-issuer { font-size: .78rem; color: var(--muted); }
+
+    /* stack / tech ─── */
+    .stack-section { margin-top: 3rem; }
+    .stack-title {
+      font-size: 1rem; font-weight: 700; color: var(--heading);
+      margin-bottom: 1.5rem;
+    }
+    .stack-grid {
+      display: flex; flex-wrap: wrap; gap: .75rem;
+    }
+    .stack-item {
+      display: flex; align-items: center; gap: .5rem;
+      padding: .55rem 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .85rem; font-weight: 600; color: var(--text);
+      transition: border-color .2s, color .2s;
+    }
+    .stack-item:hover { border-color: var(--accent); color: var(--accent); }
+    .stack-item .si { font-size: 1rem; }
+
+    /* ─── Clientes / Experiência ─── */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .exp-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: border-color .3s;
+    }
+    .exp-card:hover { border-color: rgba(0,200,255,.35); }
+
+    .exp-top {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .exp-logo {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .exp-role { font-size: .78rem; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .exp-company { font-size: 1rem; font-weight: 700; color: var(--heading); }
+    .exp-period { font-size: .78rem; color: var(--muted); margin-top: .1rem; }
+    .exp-desc { font-size: .88rem; color: var(--muted); }
+
+    /* ─── Contato ─── */
+    #contato {
+      position: relative; overflow: hidden;
+    }
+    #contato::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,200,255,.07), transparent 65%);
+      pointer-events: none;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-ways { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .contact-way {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-decoration: none;
+      transition: border-color .3s, transform .2s;
+    }
+    .contact-way:hover { border-color: var(--accent); transform: translateY(-2px); text-decoration: none; }
+    .contact-way-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .contact-way-label { font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+    .contact-way-value { font-size: .95rem; font-weight: 600; color: var(--heading); }
+
+    .contact-form-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2rem;
+    }
+    .form-title { font-size: 1.1rem; font-weight: 700; color: var(--heading); margin-bottom: 1.5rem; }
+
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; letter-spacing: .04em; }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: .95rem;
+      padding: .75rem 1rem;
+      outline: none;
+      transition: border-color .2s;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--accent); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); }
+
+    .form-submit {
+      width: 100%;
+      padding: .9rem;
+      background: var(--accent);
+      color: #000;
+      border: none; border-radius: 8px;
+      font-size: 1rem; font-weight: 700;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .form-submit:hover { opacity: .88; }
+    .form-note { font-size: .78rem; color: var(--muted); text-align: center; margin-top: .75rem; }
+
+    /* ─── Footer ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--accent); }
+
+    /* ─── Scroll-reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 800px) {
+      .nav-links { display: none; }
+      .nav-cta.desktop { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-avatar-wrap { order: -1; }
+      .about-float-badge { display: none; }
+
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+      .hero-stats { gap: 1.5rem; }
+    }
+
+    @media (max-width: 560px) {
+      .section { padding: 4rem 0; }
+      .hero-name { font-size: 2.5rem; }
+      .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+      .hero-actions { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Matheus<span>.</span>dev</a>
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#certs">Certificações</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#contato" class="nav-cta">Falar comigo</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#sobre"       onclick="closeMobile()">Sobre</a>
+  <a href="#servicos"    onclick="closeMobile()">Serviços</a>
+  <a href="#certs"       onclick="closeMobile()">Certificações</a>
+  <a href="#experiencia" onclick="closeMobile()">Experiência</a>
+  <a href="#contato"     onclick="closeMobile()">Contato</a>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-blob hero-blob-1"></div>
+  <div class="hero-blob hero-blob-2"></div>
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        <span>Disponível para novos projetos</span>
+      </div>
+
+      <h1 class="hero-name">
+        Matheus<br><span class="accent">Martins</span>
+      </h1>
+
+      <p class="hero-title">
+        <strong>DevOps &amp; Cloud Engineer</strong> · AWS · Kubernetes · Terraform
+      </p>
+
+      <p class="hero-desc">
+        20+ anos de experiência em TI transformando infraestrutura em código. Ajudo empresas a automatizar, escalar e proteger seus ambientes com as melhores práticas de DevOps e Cloud.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contato" class="btn-primary">
+          ✉ Falar comigo
+        </a>
+        <a href="#servicos" class="btn-outline">
+          Ver serviços →
+        </a>
+      </div>
+
+      <div class="hero-tech-strip">
+        <span class="tech-chip">AWS</span>
+        <span class="tech-chip">Docker</span>
+        <span class="tech-chip">Kubernetes</span>
+        <span class="tech-chip">Terraform</span>
+        <span class="tech-chip">CI/CD</span>
+        <span class="tech-chip">Linux</span>
+        <span class="tech-chip">Shell Script</span>
+        <span class="tech-chip">Mikrotik</span>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">20<span>+</span></div>
+          <div class="hero-stat-label">anos em TI</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">5<span>+</span></div>
+          <div class="hero-stat-label">certificações</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">4<span>+</span></div>
+          <div class="hero-stat-label">anos em DevOps</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">∞</div>
+          <div class="hero-stat-label">pipelines entregues</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SOBRE
+══════════════════════════════════════════ -->
+<section id="sobre" class="section section-alt">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-avatar-wrap reveal">
+        <div class="about-avatar-box">
+          <span class="avatar-initials">MM</span>
+          <div class="avatar-icon">⚙️</div>
+        </div>
+        <div class="about-float-badge">
+          <span class="about-float-badge-icon">📍</span>
+          <div class="about-float-badge-text">
+            <strong>Poços de Caldas</strong>
+            Minas Gerais · Brasil
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text reveal">
+        <div class="section-label">
+          <span class="badge">Sobre mim</span>
+        </div>
+        <h2 class="section-title">Infraestrutura como<br>vantagem competitiva</h2>
+        <p class="about-body">
+          Atuo em TI há mais de 20 anos e mergulhei no universo DevOps em 2020. Desde então, tenho construído pipelines, containerizando aplicações, gerenciando clusters Kubernetes e provisionando ambientes na AWS via Terraform — tudo com foco em <strong style="color:var(--text)">automação, segurança e custo-eficiência</strong>.
+        </p>
+        <p class="about-body">
+          Atualmente trabalho na <strong style="color:var(--accent)">Leveduca</strong> como DevOps / SysAdmin / Cloud e atendo clientes como freelancer na região de Poços de Caldas. Também sou responsável pela <strong style="color:var(--text)">M Eletrônica</strong>, especializada em assistência técnica de notebooks e redes.
+        </p>
+
+        <div class="about-highlights">
+          <div class="about-highlight">
+            <span class="highlight-icon">🏛️</span>
+            <span class="highlight-text">Atendi a <strong>Prefeitura de Poços de Caldas</strong> e outras prefeituras da região, com soluções de infraestrutura e redes.</span>
+          </div>
+          <div class="about-highlight">
+            <span class="highlight-icon">☁️</span>
+            <span class="highlight-text">Experiência prática em <strong>AWS</strong>: EC2, S3, RDS, EKS, VPC, IAM, CloudWatch e muito mais.</span>
+          </div>
+          <div class="about-highlight">
+            <span class="highlight-icon">🔐</span>
+            <span class="highlight-text">Foco em <strong>segurança, conformidade e boas práticas</strong> desde o início da arquitetura.</span>
+          </div>
+        </div>
+
+        <a href="#contato" class="btn-primary" style="display:inline-flex">
+          Vamos conversar →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SERVIÇOS
+══════════════════════════════════════════ -->
+<section id="servicos" class="section">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="badge">Serviços</span>
+    </div>
+    <h2 class="section-title reveal">O que posso fazer por você</h2>
+    <p class="section-sub reveal">Do zero ao deploy em produção — automação, escalabilidade e observabilidade do jeito certo.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon">☁️</div>
+        <div class="service-name">Cloud AWS</div>
+        <div class="service-desc">Arquitetura, migração e otimização de ambientes na AWS. Redução de custos e alta disponibilidade com as melhores práticas do Well-Architected Framework.</div>
+        <div class="service-tags">
+          <span class="service-tag">EC2</span>
+          <span class="service-tag">S3</span>
+          <span class="service-tag">RDS</span>
+          <span class="service-tag">EKS</span>
+          <span class="service-tag">VPC</span>
+          <span class="service-tag">IAM</span>
+          <span class="service-tag">CloudWatch</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">⚙️</div>
+        <div class="service-name">CI/CD & Automação</div>
+        <div class="service-desc">Pipelines de integração e entrega contínua para acelerar o ciclo de desenvolvimento e garantir deploys seguros e rastreáveis.</div>
+        <div class="service-tags">
+          <span class="service-tag">GitHub Actions</span>
+          <span class="service-tag">GitLab CI</span>
+          <span class="service-tag">Jenkins</span>
+          <span class="service-tag">Bitbucket</span>
+          <span class="service-tag">Shell Script</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🐳</div>
+        <div class="service-name">Containerização</div>
+        <div class="service-desc">Dockerização de aplicações e orquestração com Kubernetes. Escalabilidade automática, service mesh e ambientes reproduzíveis.</div>
+        <div class="service-tags">
+          <span class="service-tag">Docker</span>
+          <span class="service-tag">Kubernetes</span>
+          <span class="service-tag">Helm</span>
+          <span class="service-tag">Docker Compose</span>
+          <span class="service-tag">EKS</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🏗️</div>
+        <div class="service-name">Infraestrutura como Código</div>
+        <div class="service-desc">Provisione e gerencie toda sua infraestrutura com código versionado e auditável. Fim do "funciona na minha máquina".</div>
+        <div class="service-tags">
+          <span class="service-tag">Terraform</span>
+          <span class="service-tag">Ansible</span>
+          <span class="service-tag">CloudFormation</span>
+          <span class="service-tag">Git</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🌐</div>
+        <div class="service-name">Redes & Segurança</div>
+        <div class="service-desc">Configuração de firewalls, VPNs, VLANs e roteamento avançado. Especialista em Mikrotik e Ubiquiti para ambientes empresariais.</div>
+        <div class="service-tags">
+          <span class="service-tag">Mikrotik</span>
+          <span class="service-tag">Ubiquiti</span>
+          <span class="service-tag">VPN</span>
+          <span class="service-tag">Firewall</span>
+          <span class="service-tag">VLAN</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🖥️</div>
+        <div class="service-name">Infraestrutura & SysAdmin</div>
+        <div class="service-desc">Administração de servidores Linux e Windows Server, monitoramento, backup, atualização e suporte técnico especializado.</div>
+        <div class="service-tags">
+          <span class="service-tag">Linux</span>
+          <span class="service-tag">Windows Server</span>
+          <span class="service-tag">Bash</span>
+          <span class="service-tag">Monitoring</span>
+          <span class="service-tag">Backup</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CERTIFICAÇÕES
+══════════════════════════════════════════ -->
+<section id="certs" class="section section-alt">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="badge">Certificações</span>
+    </div>
+    <h2 class="section-title reveal">Conhecimento validado</h2>
+    <p class="section-sub reveal">Certificações que comprovam domínio técnico nas principais ferramentas do ecossistema DevOps e Cloud.</p>
+
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-badge-icon">☁️</div>
+        <div class="cert-info">
+          <div class="cert-name">AWS Certified Cloud Practitioner</div>
+          <div class="cert-issuer">Amazon Web Services</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge-icon">⎈</div>
+        <div class="cert-info">
+          <div class="cert-name">Kubernetes Essentials</div>
+          <div class="cert-issuer">CNCF / Linux Foundation</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge-icon">🏗️</div>
+        <div class="cert-info">
+          <div class="cert-name">Terraform Essentials</div>
+          <div class="cert-issuer">HashiCorp</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-badge-icon">🐳</div>
+        <div class="cert-info">
+          <div class="cert-name">Docker Certified</div>
+          <div class="cert-issuer">Docker Inc.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack-section reveal">
+      <div class="stack-title">Stack completo</div>
+      <div class="stack-grid">
+        <span class="stack-item"><span class="si">🐧</span> Linux</span>
+        <span class="stack-item"><span class="si">🪟</span> Windows Server</span>
+        <span class="stack-item"><span class="si">☁️</span> AWS</span>
+        <span class="stack-item"><span class="si">🐳</span> Docker</span>
+        <span class="stack-item"><span class="si">⎈</span> Kubernetes</span>
+        <span class="stack-item"><span class="si">🏗️</span> Terraform</span>
+        <span class="stack-item"><span class="si">📜</span> Shell Script</span>
+        <span class="stack-item"><span class="si">🔀</span> Git / GitHub</span>
+        <span class="stack-item"><span class="si">🚀</span> CI/CD Pipelines</span>
+        <span class="stack-item"><span class="si">🌐</span> Mikrotik</span>
+        <span class="stack-item"><span class="si">📡</span> Ubiquiti</span>
+        <span class="stack-item"><span class="si">📊</span> Grafana / Prometheus</span>
+        <span class="stack-item"><span class="si">🛡️</span> Firewall & VPN</span>
+        <span class="stack-item"><span class="si">🗃️</span> Ansible</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     EXPERIÊNCIA
+══════════════════════════════════════════ -->
+<section id="experiencia" class="section">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="badge">Experiência</span>
+    </div>
+    <h2 class="section-title reveal">Onde já atuei</h2>
+    <p class="section-sub reveal">Mais de duas décadas entregando soluções de TI para empresas, prefeituras e startups.</p>
+
+    <div class="exp-grid">
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div class="exp-logo">🎓</div>
+          <div>
+            <div class="exp-role">Atual</div>
+            <div class="exp-company">Leveduca</div>
+            <div class="exp-period">DevOps · SysAdmin · Cloud · 2020 — presente</div>
+          </div>
+        </div>
+        <div class="exp-desc">Infraestrutura cloud na AWS, pipelines CI/CD, administração de servidores Linux, containerização com Docker e orquestração Kubernetes.</div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div class="exp-logo">🏛️</div>
+          <div>
+            <div class="exp-role">Setor Público</div>
+            <div class="exp-company">Prefeitura de Poços de Caldas</div>
+            <div class="exp-period">Infraestrutura & Redes</div>
+          </div>
+        </div>
+        <div class="exp-desc">Implantação e manutenção de infraestrutura de TI, redes, servidores e segurança para a administração municipal e prefeituras da região.</div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div class="exp-logo">🔧</div>
+          <div>
+            <div class="exp-role">Empreendedor</div>
+            <div class="exp-company">M Eletrônica</div>
+            <div class="exp-period">Assistência Técnica · Poços de Caldas</div>
+          </div>
+        </div>
+        <div class="exp-desc">Assistência técnica especializada em notebooks, configuração de redes empresariais e residenciais, Mikrotik e Ubiquiti.</div>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-top">
+          <div class="exp-logo">💼</div>
+          <div>
+            <div class="exp-role">Freelancer</div>
+            <div class="exp-company">Projetos independentes</div>
+            <div class="exp-period">2020 — presente</div>
+          </div>
+        </div>
+        <div class="exp-desc">Consultoria DevOps/Cloud para empresas de diversos setores: arquitetura AWS, migração para containers, automação e segurança.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTATO
+══════════════════════════════════════════ -->
+<section id="contato" class="section section-alt">
+  <div class="container">
+    <div class="section-label reveal">
+      <span class="badge">Contato</span>
+    </div>
+    <h2 class="section-title reveal">Vamos trabalhar juntos?</h2>
+    <p class="section-sub reveal">Me conte seu desafio. Respondo em até 24 horas.</p>
+
+    <div class="contact-grid">
+
+      <div class="reveal">
+        <p style="color:var(--muted);font-size:.95rem;margin-bottom:1.5rem;">
+          Seja para um projeto novo, consultoria, migração para a nuvem ou suporte técnico — estou disponível para conversar sobre como posso ajudar.
+        </p>
+        <div class="contact-ways">
+          <a href="mailto:martinssmatheus@hotmail.com" class="contact-way">
+            <div class="contact-way-icon">✉️</div>
+            <div>
+              <div class="contact-way-label">Email</div>
+              <div class="contact-way-value">martinssmatheus@hotmail.com</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/martinssmatheus" target="_blank" rel="noopener" class="contact-way">
+            <div class="contact-way-icon">💼</div>
+            <div>
+              <div class="contact-way-label">LinkedIn</div>
+              <div class="contact-way-value">linkedin.com/in/martinssmatheus</div>
+            </div>
+          </a>
+          <div class="contact-way" style="cursor:default;">
+            <div class="contact-way-icon">📍</div>
+            <div>
+              <div class="contact-way-label">Localização</div>
+              <div class="contact-way-value">Poços de Caldas · MG · Brasil</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-box reveal">
+        <div class="form-title">Envie uma mensagem</div>
+        <form id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="fname">NOME</label>
+            <input type="text" id="fname" name="name" placeholder="Seu nome completo" required />
+          </div>
+          <div class="form-group">
+            <label for="femail">EMAIL</label>
+            <input type="email" id="femail" name="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="fsubject">ASSUNTO</label>
+            <input type="text" id="fsubject" name="subject" placeholder="Ex: Consultoria DevOps" />
+          </div>
+          <div class="form-group">
+            <label for="fmsg">MENSAGEM</label>
+            <textarea id="fmsg" name="message" rows="4" placeholder="Descreva brevemente seu projeto ou dúvida..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submit-btn">Enviar mensagem</button>
+          <p class="form-note">Ou envie direto para <a href="mailto:martinssmatheus@hotmail.com" style="color:var(--accent)">martinssmatheus@hotmail.com</a></p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p>
+      © 2025 Matheus Martins ·
+      <a href="mailto:martinssmatheus@hotmail.com">martinssmatheus@hotmail.com</a> ·
+      <a href="https://linkedin.com/in/martinssmatheus" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+    <p style="margin-top:.5rem;font-size:.78rem;opacity:.5;">DevOps · Cloud · Infraestrutura · Redes · Poços de Caldas · MG</p>
+  </div>
+</footer>
+
+<script>
+  /* ─── Navbar scroll ─── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ─── Mobile menu ─── */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  /* ─── Scroll reveal ─── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ─── Staggered cards ─── */
+  document.querySelectorAll('.services-grid .service-card, .certs-grid .cert-card, .exp-grid .exp-card').forEach((card, i) => {
+    card.style.transitionDelay = (i % 3) * 80 + 'ms';
+  });
+
+  /* ─── Contact form → mailto ─── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name    = document.getElementById('fname').value.trim();
+    const email   = document.getElementById('femail').value.trim();
+    const subject = document.getElementById('fsubject').value.trim() || 'Contato pelo site';
+    const message = document.getElementById('fmsg').value.trim();
+
+    const body = encodeURIComponent(
+      `Nome: ${name}\nEmail: ${email}\n\n${message}`
+    );
+    const sub  = encodeURIComponent(subject);
+
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Abrindo email...';
+    btn.disabled = true;
+
+    window.location.href = `mailto:martinssmatheus@hotmail.com?subject=${sub}&body=${body}`;
+
+    setTimeout(() => {
+      btn.textContent = 'Mensagem preparada! ✓';
+      btn.style.background = 'var(--accent3)';
+    }, 800);
+  }
+
+  /* ─── Smooth active nav link ─── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
